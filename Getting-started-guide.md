@@ -30,11 +30,15 @@ Your Piwik server is now installed and ready to start recording analytics. You a
 
 6. If you are using CocoaPods add the line below to your `Podfile`
 
-    pod PiwikTracker
+```
+pod PiwikTracker
+```
 
 7. Update your Xcode project work space
 
-    pod install --verbose
+```
+pod install --verbose
+```
 
 If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this great guide](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested, promise).
 
@@ -59,13 +63,14 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
   // Any additional tracking configuration goes here
 }
 ```
+
 *Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.*
 
 The SDK provide additional configuration options for the tracker. The default values should be best option for most developers. Please check the [API documentation]() for more details on how to fine-tune the tracker.
 
 The tracker is now running in your app and knows where to send your app analytics, time to add events.
 
-### Tracking screen views
+### Start tracking screen views
 
 Piwik and the SDK support several different event types:
 
@@ -76,6 +81,8 @@ Piwik and the SDK support several different event types:
 | Social interaction | blabla |
 | Goal conversion | blabla |
 | Errors and exceptions | blabla |
+
+For more detailed information about the individual event types, please check the [Piwik documentation]().
 
 To start tracking screen views add the following code to your controllers. 
 
@@ -88,6 +95,8 @@ To start tracking screen views add the following code to your controllers.
 ```
 
 The recommendation is to include the follow view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface.
+
+Please note that if you add 
 
 ### Separate tracking for Test and Production
 
