@@ -45,7 +45,7 @@ Everything is now ready to start writing writing some code:
 
 ### Configure the Piwik tracker SDK
 
-Before you can start sending events to the Piwik server you must initialise and configure the SDK and let it know where to send the events. This is best done in your apps `AppDelegate.m`
+Before you can start sending events to the Piwik server you must initialise and configure the SDK. This is best done in your apps `AppDelegate.m`.
 
 ```objective-c
 static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
@@ -59,9 +59,9 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
   // Any additional tracking configuration goes here
 }
 ```
-**Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.**
+*Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.*
 
-The SDK provide additional configuration options from the tracker. The default values should be best option for most developers. Please check the [API documentation]() for more details on how to fine-tune the tracker.
+The SDK provide additional configuration options for the tracker. The default values should be best option for most developers. Please check the [API documentation]() for more details on how to fine-tune the tracker.
 
 The tracker is now running in your app and knows where to send your app analytics, time to add events.
 
@@ -70,6 +70,7 @@ The tracker is now running in your app and knows where to send your app analytic
 Piwik and the SDK support several different event types:
 
 | Event type | Description |
+| --- | --- |
 | Screen views | blabla |
 | Events| blabla |
 | Social interaction | blabla |
