@@ -69,12 +69,12 @@ The tracker is now running in your app and knows where to send your app analytic
 
 Piwik and the SDK support several different event types:
 
-|**Event type**|**Description**|
-|Screen views| blabla|
-|Events| blabla|
-|Social interaction| blabla|
-|Goal conversion| blabla|
-|Errors and exceptions| blabla|
+| Event type | Description |
+| Screen views | blabla |
+| Events| blabla |
+| Social interaction | blabla |
+| Goal conversion | blabla |
+| Errors and exceptions | blabla |
 
 To start tracking screen views add the following code to your controllers. 
 
