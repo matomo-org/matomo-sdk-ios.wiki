@@ -26,9 +26,30 @@ Make sure you remember or jolt down the Piwik user and password as you will need
 
 Your Piwik server should now be ready to start recording tracking requests and you should have the site id and authentication token needed to configure the iOS SDK.
 
-I would recommend creating different two different tracking websites in Piwik - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in App Store.
+I would recommend creating different two different tracking websites for tracking your app - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in App Store.
 
-*Add example code*
+This can be achieved in many different ways depending on how your project is setup. Maybe the most simple option is to use to check if DEBUG is defined and configure your Piwik tracker differently in your code:
+
+```objective-c
+static NSString * const TestPiwikServerURL = @"http://localhost/~mattias/piwik/";
+static NSString * const TestPiwikSiteID = @"1";
+static NSString * const TestPiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
+
+static NSString * const ProductionPiwikServerURL = @"http://someserver.com/piwik/";
+static NSString * const ProductionPiwikSiteID = @"23";
+static NSString * const ProductionPiwikAuthenticationToken = @"1a3e854ebf1cc7f59bb3b6d123cc7aa5";
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+
+#ifdef DEBUG  
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:TestPiwikServerURL] siteID:TestPiwikSiteID authenticationToken:TestPiwikAuthenticationToken];  
+#else
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:ProductionPiwikServerURL] siteID:ProductionPiwikSiteID authenticationToken:ProductionPiwikAuthenticationToken];
+#endif
+
+  return YES
+}
+```
 
 ### Add the SDK to you app
 
