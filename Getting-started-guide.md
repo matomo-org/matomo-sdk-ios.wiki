@@ -31,20 +31,20 @@ I would recommend creating different two different tracking websites for trackin
 This can be achieved in many different ways depending on how your project is setup. Maybe the most simple option is to use to check if DEBUG is defined and configure your Piwik tracker differently in your code:
 
 ```objective-c
-static NSString * const TestPiwikServerURL = @"http://localhost/~mattias/piwik/";
-static NSString * const TestPiwikSiteID = @"1";
-static NSString * const TestPiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
+static NSString * const PiwikTestServerURL = @"http://localhost/~mattias/piwik/";
+static NSString * const PiwikTestSiteID = @"1";
+static NSString * const PiwikTestAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
 
-static NSString * const ProductionPiwikServerURL = @"http://someserver.com/piwik/";
-static NSString * const ProductionPiwikSiteID = @"23";
-static NSString * const ProductionPiwikAuthenticationToken = @"1a3e854ebf1cc7f59bb3b6d123cc7aa5";
+static NSString * const PiwikProductionServerURL = @"http://someserver.com/piwik/";
+static NSString * const PiwikProductionSiteID = @"23";
+static NSString * const PiwikProductionAuthenticationToken = @"1a3e854ebf1cc7f59bb3b6d123cc7aa5";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
 #ifdef DEBUG  
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:TestPiwikServerURL] siteID:TestPiwikSiteID authenticationToken:TestPiwikAuthenticationToken];  
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikTestServerURL] siteID:PiwikTestSiteID authenticationToken:PiwikTestAuthenticationToken];  
 #else
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:ProductionPiwikServerURL] siteID:ProductionPiwikSiteID authenticationToken:ProductionPiwikAuthenticationToken];
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikProductionServerURL] siteID:PiwikProductionSiteID authenticationToken:PiwikProductionAuthenticationToken];
 #endif
 
   return YES
