@@ -29,11 +29,21 @@ Your Piwik server should now be ready to start recording tracking requests and y
 ### Add the SDK to you app
 
 6. If you are using CocoaPods add the line below to your `Podfile`
-```
+    pod PiwikTracker
 
-```
+7. Update your Xcode project work space
+    pod install --verbose
 
+If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this guide](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going.
 
+Everything is now ready to adding analytics to your app.
+* The Piwik server is installed
+* You have created a website for tracking your app and have site id and authentication token
+* The Piwik tracker SDK has been added to your project
+
+### Configure the Piwik tracker SDK
+
+*TBD*
 
 ### Separate tracking for test and production
 
