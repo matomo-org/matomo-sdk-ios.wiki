@@ -10,10 +10,10 @@ This guide will take you through the steps to setup the Piwik server locally on 
 
 ### Install the Piwik server
 
-1. Make sure your computer meet the Piwik minimum [installation requirements](http://piwik.org/docs/requirements), you need a Web server, MySQL and PHP.    
-If you are using Mac, this [excellent tutorial](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
+1. Make sure your computer meet the [minimum installation requirements stated by the Piwik team](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
+If you are using a Mac, this [excellent tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
 
-2. Download and install the Piwik server by following these [simple instructions](http://piwik.org/docs/installation).     
+2. Download and install the Piwik server by following these [simple instructions over at Piwik](http://piwik.org/docs/installation).     
 Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
 
 ### Create a tracking website
@@ -40,7 +40,7 @@ pod PiwikTracker
 pod install --verbose
 ```
 
-If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this great guide](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested, promise).
+If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this great guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested, promise).
 
 Everything is now ready to start writing writing some code:
 * The Piwik server is installed
@@ -66,7 +66,7 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
 
 *Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.*
 
-The SDK provide additional configuration options for the tracker. The default values should be best option for most developers. Please check the [API documentation]() for more details on how to fine-tune the tracker.
+The SDK provide additional configuration options for the tracker. The default values should be best option for most developers. Please check the [API documentation at Github](http://piwik.github.io/piwik-sdk-ios/docs/html/index.html) for more details on how to fine-tune the tracker.
 
 The tracker is now running in your app and knows where to send your app analytics, time to add events.
 
