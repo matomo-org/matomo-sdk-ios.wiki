@@ -26,7 +26,16 @@ Make sure you remember or jolt down the Piwik user and password as you will need
 
 Your Piwik server should now be ready to start recording tracking requests and you should have the site id and authentication token needed to configure the iOS SDK.
 
-#### Separate tracking for test and production
+### Add the SDK to you app
+
+6. If you are using CocoaPods add the line below to your `Podfile`
+```
+
+```
+
+
+
+### Separate tracking for test and production
 
 I would recommend creating at least two different tracking websites - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in App Store.
 
@@ -57,7 +66,3 @@ This [SO post](http://stackoverflow.com/questions/9063100/xcode-ios-how-to-deter
 A better way would probably be to let the build system inject the configuration values at build time and set the actual values as environment variables, either in Xcode directly or in a build script when using Jenkins for continues integration.
 
 If you app support multiple build targets and you need a different tracking website for each target, consider creating a .plist file for each target and add the configuration date to the plist file. Make sure you include the correct .plist file in each target.
-
-### Add the SDK to you app
-
-*TBD*
