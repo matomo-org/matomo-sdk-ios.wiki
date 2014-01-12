@@ -18,7 +18,7 @@ Make sure you remember or jolt down the Piwik user and password as you will need
 
 ### Create a tracking website
 
-3. Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the necessary [configuration data](http://piwik.org/docs/manage-websites).
+3. Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the necessary [configuration data](http://piwik.org/docs/manage-websites) described by the Piwik team.
 
 4. Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
 
