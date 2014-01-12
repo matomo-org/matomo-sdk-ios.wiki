@@ -76,10 +76,10 @@ Piwik and the SDK support several different types of events:
 
 | Event type | Description |
 | --- | --- |
-| Screen views | Screen views represent content the user is viewing in your app. Tracking screen views will allow you to measure what content is most views in your app  |
+| Screen views | Screen views represent content the user is viewing in your app. Tracking screen views will allow you to measure what content is most viewed  |
 | Events| Custom events are used to collect users interaction with components and features in the app. For example users signing up for news letters or watching a move |
 | Social interaction | Use social interactions to measure users interaction with various social networks - likes, shares and comments |
-| Site search | Measure the most used keywords used in your app to search content |
+| Site search | Measure the most used keywords to search content in your app |
 | Goal conversion | Measure progress towards a set goal by assigning a monetary value to user actions, e.g. signing up for news letters, performing a purchase etc |
 | Errors and exceptions | Track your apps performance by measuring errors and exceptions in your app |
 
@@ -97,11 +97,13 @@ The recommendation is to include the full view name hierarchy when reporting scr
 
 Please consider what controller life-cycle method you use for tracking screen views. Using `viewDidLoad` or `viewDidAppear` could greatly affect how many screen views are reported.
 
+A fully working [iOS and OSX demo project is provided on Github](https://github.com/piwik/piwik-sdk-ios/tree/master/PiwikTrackeriOSDemo), using and demonstrating all the available features in the SDK.
+
 ### Separate tracking for Test and Production
 
-I would recommend creating at least two different tracking websites - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in App Store.
+I would recommend creating at least two different tracking websites - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in the App Store.
 
-This can be achieved in many different ways depending on how your project is setup. Maybe the most simple option is to use to check if DEBUG is defined and configure your Piwik tracker differently in your code:
+This can be achieved in many different ways depending on how your project is setup. Maybe the most simple option is to check if DEBUG is defined and configure your Piwik tracker differently in your code:
 
 ```objective-c
 static NSString * const PiwikTestServerURL = @"http://localhost/~mattias/piwik/";
@@ -123,8 +125,8 @@ static NSString * const PiwikProductionAuthenticationToken = @"1a3e854ebf1cc7f59
   return YES
 }
 ```
-This [SO post](http://stackoverflow.com/questions/9063100/xcode-ios-how-to-determine-whether-code-is-running-in-debug-release-build) will shown some more details how to set this up in Xcode.
+This [post at Stack Overflow](http://stackoverflow.com/questions/9063100/xcode-ios-how-to-determine-whether-code-is-running-in-debug-release-build) will shown additional details how to set this up in Xcode.
 
-A better way would probably be to let the build system inject the configuration values at build time and set the actual values as environment variables, either in Xcode directly or in a build script when using Jenkins for continues integration.
+A better way would probably be to let the build system inject the configuration values at build time and set the actual values as environment variables, either in Xcode directly or in a build script. This is not in scope for this tutorial.
 
-If you app support multiple build targets and you need a different tracking website for each target, consider creating a .plist file for each target and add the configuration date to the plist file. Make sure you include the correct .plist file in each target.
+If you app support multiple build targets and you need to separate the analytics data for each target, consider creating a .plist file for each target containing the configuration data. Make sure you include the correct .plist file for each target.
