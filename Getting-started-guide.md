@@ -10,46 +10,46 @@ This guide will take you through the steps to setup the Piwik server locally on 
 
 ### Install the Piwik server
 
-1. Make sure your computer meet the minimum [installation requirements over at Piwik](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
+* Make sure your computer meet the minimum [installation requirements over at Piwik](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
 If you are using a Mac, this excellent [tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
 
-2. Download and install the Piwik server by following these simple [installation instructions over at Piwik](http://piwik.org/docs/installation).     
+* Download and install the Piwik server by following these simple [installation instructions over at Piwik](http://piwik.org/docs/installation).     
 Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
 
 ### Create a tracking website
 
-3. Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the necessary [configuration data](http://piwik.org/docs/manage-websites) described by the Piwik team.
+* Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the necessary [configuration data](http://piwik.org/docs/manage-websites) described by the Piwik team.
 
-4. Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
+* Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
 
-5. Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing your Piwik password will also generate a new authentication token (be careful about this).
+* Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing your Piwik password will also generate a new authentication token (be careful about this).
 
 Your Piwik server is now installed and ready to start recording analytics. You also should have the site id and authentication token needed to configure the iOS SDK.
 
 ### Add the SDK to you app
 
-6. If you are using CocoaPods add the line below to your `Podfile`
+* If you are using CocoaPods add the line below to your `Podfile`
 
 ```
 pod PiwikTracker
 ```
 
-7. Update your Xcode project work space
+* Update your Xcode project workspace
 
 ```
 pod install --verbose
 ```
 
-If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out this great [guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time investe).
+If you are currently not using CocoaPods in your project, well it is probably about time you start. Check out this great [guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time investe).
 
 Everything is now ready to start writing some code:
 * The Piwik server is installed
 * You have created a website for tracking your apps activities and have the site id and authentication token
 * The Piwik tracker SDK has been added to your project
 
-### Configure the Piwik tracker SDK
+### Configure the Piwik SDK
 
-Before you can start sending events to the Piwik server you must initialise and configure the SDK. This is best done in your apps `AppDelegate` class.
+Before you can start sending events to the Piwik server you must initialise and configure the tracker. This is best done in your apps `AppDelegate` class.
 
 ```objective-c
 static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
@@ -66,13 +66,13 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
 
 *Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.*
 
-The SDK provide additional configuration options for the tracker. The default values should be best option for most developers. Please check the [API documentation at Github](http://piwik.github.io/piwik-sdk-ios/docs/html/index.html) for more details on how to fine-tune the tracker.
+The SDK provide additional configuration options for the tracker. The default values should be the best option for most developers. Please check the [API documentation at Github](http://piwik.github.io/piwik-sdk-ios/docs/html/index.html) for more details on how to fine-tune the tracker.
 
-The tracker is now running in your app and knows where to send your analytics, time to add events.
+The tracker is now running in your app and knows where to send your analytics, time to finally add events.
 
 ### Start tracking screen views
 
-Piwik and the SDK support several different event types:
+Piwik and the SDK support several different types of events:
 
 | Event type | Description |
 | --- | --- |
@@ -94,6 +94,8 @@ To start tracking screen views add the following code to your controllers.
 ```
 
 The recommendation is to include the full view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface when later analysing the statistics.
+
+Please consider what controller life-cycle method you use for tracking screen views. Using `viewDidLoad` or `viewDidAppear` could greatly affect how many screen views are reported.
 
 ### Separate tracking for Test and Production
 
