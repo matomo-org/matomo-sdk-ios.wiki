@@ -38,7 +38,7 @@ Your Piwik server is now installed and ready to start recording analytics. You a
 
 If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this great guide](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested, promise).
 
-Everything is now ready to start writing analytics code in your app:
+Everything is now ready to start writing writing some code:
 * The Piwik server is installed
 * You have created a website for tracking your apps activities and have the site id and authentication token
 * The Piwik tracker SDK has been added to your project
@@ -59,14 +59,24 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
   // Any additional tracking configuration goes here
 }
 ```
-
-Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.
+**Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.**
 
 The SDK provide additional configuration options from the tracker. The default values should be best option for most developers. Please check the [API documentation]() for more details on how to fine-tune the tracker.
 
-The tracker is now running and knows where to send your app analytics, time to add tracking events.
+The tracker is now running in your app and knows where to send your app analytics, time to add events.
 
 ### Tracking screen views
+
+Piwik and the SDK support several different event types:
+
+|**Event type**|**Description**|
+|Screen views| blabla|
+|Events| blabla|
+|Social interaction| blabla|
+|Goal conversion| blabla|
+|Errors and exceptions| blabla|
+
+To start tracking screen views add the following code to your controllers. 
 
 ```objective-c
 - (void)viewDidAppear:(BOOL)animated {
@@ -75,6 +85,8 @@ The tracker is now running and knows where to send your app analytics, time to a
   [[PiwikTracker sharedInstance] sendViews:@"view1", @"view2", self.title];
 }
 ```
+
+The recommendation is to include the follow view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface.
 
 ### Separate tracking for Test and Production
 
