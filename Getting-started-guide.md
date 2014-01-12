@@ -1,12 +1,12 @@
 Before you add the Piwik SDK to you app to need to setup access to a Piwik server for testing and integration purpose. 
 
-This can be done in many different ways:
+This can be done in a few different ways:
 * Asking the IT departments to install the server
 * Maybe its provided by your customer
 * Go for a hosted solution
 * Install the server locally on your computer
 
-This guide will take you through the steps to setup the Piwik server locally on your computer.
+This guide will take you through the steps to setup the Piwik server locally on your computer and configure the SDK in your app.
 
 ### Install the Piwik server
 
@@ -24,26 +24,30 @@ Make sure you remember or jolt down the Piwik user and password as you will need
 
 5. Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing your Piwik password will also generate a new authentication token (be careful about this).
 
-Your Piwik server should now be ready to start recording tracking requests and you should have the site id and authentication token needed to configure the iOS SDK.
+Your Piwik server is now installed and ready to start recording analytics. You also should have the site id and authentication token needed to configure the iOS SDK.
 
 ### Add the SDK to you app
 
 6. If you are using CocoaPods add the line below to your `Podfile`
+
     pod PiwikTracker
 
 7. Update your Xcode project work space
+
     pod install --verbose
 
-If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this guide](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going.
+If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this great guide](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested, promise).
 
-Everything is now ready to adding analytics to your app.
+Everything is now ready to start writing analytics code in your app:
 * The Piwik server is installed
-* You have created a website for tracking your app and have site id and authentication token
+* You have created a website for tracking your apps activities and have the site id and authentication token
 * The Piwik tracker SDK has been added to your project
 
 ### Configure the Piwik tracker SDK
 
-*TBD*
+Before you can start sending events to the Piwik server you must configure the SDK and let it know where to send the events. This is best done in your apps `AppDelegate.m`
+
+
 
 ### Separate tracking for test and production
 
