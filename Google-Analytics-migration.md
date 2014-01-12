@@ -16,4 +16,4 @@ Before you start migrating your code you need to setup access to a Piwik server 
 
 Your Piwik server should now be ready to start recording tracking requests and you should have the site id and authentication token needed to configure the iOS SDK.
 
-I would recommend creating different two different tracking websites in Piwik - one used for development, integration and testing and another for production purpose. This way you will avoid polluting your app statistics after you released your app in App Store.
+I would recommend creating different two different tracking websites in Piwik - one used for development, integration and testing and a second one for production purpose. This way you will avoid polluting your app statistics after you released your app in App Store.
