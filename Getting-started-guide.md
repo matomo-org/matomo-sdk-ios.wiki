@@ -10,31 +10,31 @@ This guide will take you through the steps to setup the Piwik server locally on 
 
 ### Install the Piwik server
 
-* Make sure your computer meet the minimum [installation requirements over at Piwik](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
+Make sure your computer meet the minimum [installation requirements over at Piwik](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
 If you are using a Mac, this excellent [tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
 
-* Download and install the Piwik server by following these simple [installation instructions over at Piwik](http://piwik.org/docs/installation).     
+Download and install the Piwik server by following these simple [installation instructions over at Piwik](http://piwik.org/docs/installation).     
 Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
 
 ### Create a tracking website
 
-* Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the necessary [configuration data](http://piwik.org/docs/manage-websites) described by the Piwik team.
+Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the necessary [configuration data](http://piwik.org/docs/manage-websites) described by the Piwik team.
 
-* Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
+Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
 
-* Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing your Piwik password will also generate a new authentication token (be careful about this).
+Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing your Piwik password will also generate a new authentication token (be careful about this).
 
 Your Piwik server is now installed and ready to start recording analytics. You also should have the site id and authentication token needed to configure the iOS SDK.
 
 ### Add the SDK to you app
 
-* If you are using CocoaPods add the line below to your `Podfile`
+If you are using CocoaPods add the line below to your `Podfile`
 
 ```
 pod PiwikTracker
 ```
 
-* Update your Xcode project workspace
+Update your Xcode project workspace
 
 ```
 pod install --verbose
