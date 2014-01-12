@@ -1,8 +1,10 @@
-This guide provide useful information for developers looking at migrating their iOS apps from Google Analytics (GA) to Piwik. The Piwik and GA SDK support the same features and use the same terminology in many areas, but there are also some unique differences.
+Before you add the Piwik SDK to you app to need to setup access to a Piwik server for testing and integration purpose. This can be done in many different ways
+* Asking the IT departments to install
+* Maybe its provided by your customer 
+* You can go for a hosted solution
+But probably most of the times you will install the server locally on your computer.
 
-## Getting started
-
-Before you start migrating your code you need to setup access to a Piwik server for testing and integration purpose. This can be done in different ways - asking the IT departments to install, provided by your customer or using a hosted version. But probably most of the times you will install the server locally on your computer.
+### Install and configure the Piwik server
 
 1. Make sure your computer meet the Piwik minimum [installation requirements](http://piwik.org/docs/requirements), you need a Web server, MySQL and PHP. If you are using Mac, this [excellent tutorial](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
 
@@ -17,3 +19,9 @@ Before you start migrating your code you need to setup access to a Piwik server 
 Your Piwik server should now be ready to start recording tracking requests and you should have the site id and authentication token needed to configure the iOS SDK.
 
 I would recommend creating different two different tracking websites in Piwik - one used for development, integration and testing and a second one for production purpose. This way you will avoid polluting your app statistics after you released your app in App Store.
+
+*Add example code*
+
+### Add the SDK to you app
+
+*TBD*
