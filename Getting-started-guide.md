@@ -1,4 +1,4 @@
-Before you can starts reporting analytics on your app to need to setup access to a Piwik server for testing and integration purpose. 
+Before you can implement and start reporting analytics from your app you need to setup access to a Piwik server for testing and integration purpose. 
 
 This can be done in a few different ways:
 * Asking the IT departments to install the server
