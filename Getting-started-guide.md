@@ -22,15 +22,11 @@ Make sure you remember or jolt down the Piwik user and password as you will need
 
 4. Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
 
-5. Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab.    
-Please note that changing you Piwik password will also generate a new authentication token (be careful about this).
+5. Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing you Piwik password will also generate a new authentication token (be careful about this).
 
 Your Piwik server should now be ready to start recording tracking requests and you should have the site id and authentication token needed to configure the iOS SDK.
 
-I would recommend creating different two different tracking websites in Piwik:
-* website used for development, integration and testing 
-* website used for for production purpose only. 
-This way you will avoid polluting your app statistics after you released your app in App Store.
+I would recommend creating different two different tracking websites in Piwik - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in App Store.
 
 *Add example code*
 
