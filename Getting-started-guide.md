@@ -16,7 +16,7 @@ If you are using Mac, this [excellent tutorial](http://coolestguidesontheplanet.
 2. Download and install the Piwik server by following these [simple instructions](http://piwik.org/docs/installation).     
 Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
 
-### Create tracking website
+### Create a tracking website
 
 3. Create a website in the Piwik server that will be used for tracking all your apps activities. Go to "Settings -> Websites -> Add a new website" and fill in the [necessary configuration data](http://piwik.org/docs/manage-websites).
 
