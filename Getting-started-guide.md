@@ -47,7 +47,28 @@ Everything is now ready to start writing analytics code in your app:
 
 Before you can start sending events to the Piwik server you must configure the SDK and let it know where to send the events. This is best done in your apps `AppDelegate.m`
 
+```objective-c
+static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
+static NSString * const PiwikSiteID = @"1";
+static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
 
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {  
+  // Create and configure the tracker in your app delegate
+  // The website ID is available in Piwik web interface "Settings > Websites"
+  // The token_auth is available in Piwik web interface "API" tab
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID: PiwikSiteID authenticationToken: PiwikAuthenticationToken];      
+}
+```
+
+### Tracking screen views
+
+```objective-c
+- (void)viewDidAppear:(BOOL)animated {
+  // Track screen views in your view controllers
+  // Recommendation: track the full hierarchy of the screen, e.g. screen/view1/view2/currentView
+  [[PiwikTracker sharedInstance] sendViews:@"view1", @"view2", self.title];
+}
+```
 
 ### Separate tracking for Test and Production
 
