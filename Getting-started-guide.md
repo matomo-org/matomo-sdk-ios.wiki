@@ -1,12 +1,12 @@
 Before you add the Piwik SDK to you app to need to setup access to a Piwik server for testing and integration purpose. 
 
 This can be done in many different ways:
-* Asking the IT departments to install
-* Maybe its provided by your customer 
-* You can go for a hosted solution
-* But probably most of the times you will install the server locally on your computer
+* Asking the IT departments to install the server
+* Maybe its provided by your customer
+* Go for a hosted solution
+* Install the server locally on your computer
 
-This guide will take you through the steps to setup the Piwik server locally on you computer.
+This guide will take you through the steps to setup the Piwik server locally on your computer.
 
 ### Install the Piwik server
 
