@@ -78,8 +78,8 @@ Piwik and the SDK support several different event types:
 | --- | --- |
 | Screen views | Screen views represent content the user is viewing in your app. Tracking screen views will allow you to measure what content is most views in your app  |
 | Events| Custom events are used to collect users interaction with components and features in the app. For example users signing up for news letters or watching a move |
-| Social interaction | Use social interactions to measure users interaction with various social networks, likes, share and comments |
-| Site search | Measure the most used words and keywords used in your app to search content |
+| Social interaction | Use social interactions to measure users interaction with various social networks - likes, shares and comments |
+| Site search | Measure the most used keywords used in your app to search content |
 | Goal conversion | Measure progress towards a set goal by assigning a monetary value to user actions, e.g. signing up for news letters, performing a purchase etc |
 | Errors and exceptions | Track your apps performance by measuring errors and exceptions in your app |
 
@@ -93,9 +93,7 @@ To start tracking screen views add the following code to your controllers.
 }
 ```
 
-The recommendation is to include the follow view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface.
-
-Please note that if you add 
+The recommendation is to include the full view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface when later analysing the statistics.
 
 ### Separate tracking for Test and Production
 
