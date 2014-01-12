@@ -10,9 +10,11 @@ This guide will take you through the steps to setup the Piwik server locally on 
 
 ### Install the Piwik server
 
-1. Make sure your computer meet the Piwik minimum [installation requirements](http://piwik.org/docs/requirements), you need a Web server, MySQL and PHP. If you are using Mac, this [excellent tutorial](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
+1. Make sure your computer meet the Piwik minimum [installation requirements](http://piwik.org/docs/requirements), you need a Web server, MySQL and PHP.    
+If you are using Mac, this [excellent tutorial](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
 
-2. Download and install the Piwik server by following these [simple instructions](http://piwik.org/docs/installation). Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
+2. Download and install the Piwik server by following these [simple instructions](http://piwik.org/docs/installation).     
+Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
 
 ### Create tracking website
 
