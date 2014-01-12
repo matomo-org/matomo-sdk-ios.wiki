@@ -40,16 +40,16 @@ pod PiwikTracker
 pod install --verbose
 ```
 
-If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out [this great guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested, promise).
+If you are currently not using CocoaPods in your project, well it is probably about time your start to. Check out this great [guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time investe).
 
-Everything is now ready to start writing writing some code:
+Everything is now ready to start writing some code:
 * The Piwik server is installed
 * You have created a website for tracking your apps activities and have the site id and authentication token
 * The Piwik tracker SDK has been added to your project
 
 ### Configure the Piwik tracker SDK
 
-Before you can start sending events to the Piwik server you must initialise and configure the SDK. This is best done in your apps `AppDelegate.m`.
+Before you can start sending events to the Piwik server you must initialise and configure the SDK. This is best done in your apps `AppDelegate` class.
 
 ```objective-c
 static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
@@ -68,7 +68,7 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
 
 The SDK provide additional configuration options for the tracker. The default values should be best option for most developers. Please check the [API documentation at Github](http://piwik.github.io/piwik-sdk-ios/docs/html/index.html) for more details on how to fine-tune the tracker.
 
-The tracker is now running in your app and knows where to send your app analytics, time to add events.
+The tracker is now running in your app and knows where to send your analytics, time to add events.
 
 ### Start tracking screen views
 
