@@ -49,7 +49,7 @@ Before you can start sending events to the Piwik server you must configure the S
 
 
 
-### Separate tracking for test and production
+### Separate tracking for Test and Production
 
 I would recommend creating at least two different tracking websites - one website used for development, integration and testing and a second website used for production purpose only. This way you will avoid polluting your app statistics after you released your app in App Store.
 
