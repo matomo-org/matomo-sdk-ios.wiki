@@ -11,10 +11,10 @@ This guide will take you through the steps to setup the Piwik server locally on 
 ### Install the Piwik server
 
 Make sure your computer meet the minimum [installation requirements over at Piwik](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
-If you are using a Mac, this excellent [tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
+This excellent [tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
 
 Download and install the Piwik server by following these simple [installation instructions over at Piwik](http://piwik.org/docs/installation).     
-Make sure you remember or jolt down the Piwik user and password as you will need it later to access the Piwik web interface.
+Make sure you remember or jolt down the Piwik username and password as you will need it later to access the Piwik web interface.
 
 ### Create a tracking website
 
@@ -26,7 +26,7 @@ Record the [user authentication token](http://piwik.org/faq/general/#faq_114), i
 
 Your Piwik server is now installed and ready to start recording analytics. You also should have the site id and authentication token needed to configure the iOS SDK.
 
-### Add the SDK to you app
+### Add the SDK to your app
 
 If you are using CocoaPods add the line below to your `Podfile`
 
@@ -40,16 +40,16 @@ Update your Xcode project workspace
 pod install --verbose
 ```
 
-If you are currently not using CocoaPods in your project, well it is probably about time you start. Check out this great [guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time investe).
+If you are currently not using CocoaPods in your project, well it is probably about time you start. Check out this great [guide at Ray Wenderlich](http://www.raywenderlich.com/12139/introduction-to-cocoapods) to get you going (well worth the time invested).
 
 Everything is now ready to start writing some code:
 * The Piwik server is installed
-* You have created a website for tracking your apps activities and have the site id and authentication token
+* You have created a website for tracking your app activities and have the site id and authentication token
 * The Piwik tracker SDK has been added to your project
 
 ### Configure the Piwik SDK
 
-Before you can start sending events to the Piwik server you must initialise and configure the tracker. This is best done in your apps `AppDelegate` class.
+Before you can start sending events to the Piwik server you must initialise and configure the tracker. This is best done in your app `AppDelegate` class.
 
 ```objective-c
 static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
@@ -57,10 +57,9 @@ static NSString * const PiwikSiteID = @"1";
 static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {  
-  // The website ID is available in Piwik web interface "Settings > Websites"
-  // The token_auth is available in Piwik web interface "API" tab
+
   [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID: PiwikSiteID authenticationToken: PiwikAuthenticationToken];  
-  // Any additional tracking configuration goes here
+
 }
 ```
 
@@ -93,7 +92,7 @@ To start tracking screen views add the following code to your controllers.
 }
 ```
 
-The recommendation is to include the full view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface when later analysing the statistics.
+The recommendation is to include the full view name hierarchy when reporting screen views. This will greatly improve the organisation and readability in the Piwik server web interface when analysing the statistics later on.
 
 Please consider what controller life-cycle method you use for tracking screen views. Using `viewDidLoad` or `viewDidAppear` could greatly affect how many screen views are reported.
 
@@ -125,8 +124,8 @@ static NSString * const PiwikProductionAuthenticationToken = @"1a3e854ebf1cc7f59
   return YES
 }
 ```
-This [post at Stack Overflow](http://stackoverflow.com/questions/9063100/xcode-ios-how-to-determine-whether-code-is-running-in-debug-release-build) will shown additional details how to set this up in Xcode.
+This [post at Stack Overflow](http://stackoverflow.com/questions/9063100/xcode-ios-how-to-determine-whether-code-is-running-in-debug-release-build) will shown additional details how to configure this in Xcode.
 
-A better way would probably be to let the build system inject the configuration values at build time and set the actual values as environment variables, either in Xcode directly or in a build script. This is not in scope for this tutorial.
+A better way would probably be to let the build system inject the configuration values at build time and set the actual values as environment variables, either in Xcode directly or in a build script. This is not in scope for this guide.
 
-If you app support multiple build targets and you need to separate the analytics data for each target, consider creating a .plist file for each target containing the configuration data. Make sure you include the correct .plist file for each target.
+If your app support multiple build targets and you need to separate the analytics data for each target, consider creating a .plist file for each target containing the Piwik configuration data. Make sure you include the correct .plist file for each target, read the file at app start and use the configuration data to initialise the tracker.
