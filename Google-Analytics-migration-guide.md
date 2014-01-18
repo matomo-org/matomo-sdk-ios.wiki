@@ -6,7 +6,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 | Feature | Piwik SDK | GA SDK |
 | ------- | :---------: | :------: |
-| [Tracker configuration](#tracker-initialisation) | X | X |
+| [Tracker configuration](#tracker-configuration) | X | X |
 | [Screen views](#screen-views) | X | X |
 | [Custom events](#custom-events) | X | X |
 | [Exceptions and errors](#exceptions-and-errors) | X | X |
@@ -18,7 +18,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | Campaigns | planned  | X |
 | User timings | planned | X |
 
-### Tracker initialisation
+###Tracker configuration
 
 Locate the place where the tracker is initialised, most probably in the `AppDelegate` of your app.
 
