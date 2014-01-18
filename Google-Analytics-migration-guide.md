@@ -13,8 +13,9 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | [Social interaction](#social-interaction) | X | X |
 | [Sessions](#sessions) | X | X |
 | Searches | X |   |
+| Goal tracking | X |   |
 | [Custom dimensions & metrics](#custom-dimensions-&-metric) | partly | X |
-| [Ecommerce](#ecommerce) | partly | X |
+| [Ecommerce](#ecommerce) | planned | X |
 | Campaigns | planned  | X |
 | User timings | planned | X |
 
@@ -168,34 +169,23 @@ You can create a new session manually from within the app or let the SDK handle 
 
 ### Custom dimensions & metrics
 
-**Google Analytics**
-
-```objective-c
-// TBD
-```
-
-**Piwik**
-
-```objective-c
-// TBD
-```
-
-### Ecommerce
+Custom dimensions enable the association of metadata with sent event enabling advanced visualisation and reporting. Head over to [Piwik for a detailed explanation](http://piwik.org/docs/custom-variables/).
 
 **Google Analytics**
 
 ```objective-c
 id tracker = [[GAI sharedInstance] defaultTracker];
-// Track a transaction
-[tracker send:[[GAIDictionaryBuilder createTransactionWithId:@"0_123456" affiliation:@"In-app Store" 
-                                     revenue:@2.16F tax:@0.17F shipping:@0 currencyCode:@"USD"] build]];
-// Track items associated with a transaction
-[tracker send:[[GAIDictionaryBuilder createItemWithTransactionId:@"0_123456" name:@"Space Expansion" 
-                                     sku:@"L_789"category:@"Game expansions" price:@1.9F 
-                                     quantity:@1 currencyCode:@"USD"] build]]; 
+// Set the custom dimension value on the tracker using its index.
+[tracker set:[GAIFields customDimensionForIndex:1] value:@"Premium user"]
+[tracker set:kGAIScreenName value:@"Home screen"];
+
+// Send the custom dimension value with a screen view.
+// Note that the value only needs to be sent once, so it is set on the Map, not the tracker.
+[tracker send:[[[GAIDictionaryBuilder createAppView] set:@"premium" forKey:[GAIFields customDimensionForIndex:1]] build]];
 ```
 
 **Piwik**
 
 ```objective-c
+// TBD
 ```
