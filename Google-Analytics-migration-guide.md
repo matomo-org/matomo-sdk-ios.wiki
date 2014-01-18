@@ -1,4 +1,4 @@
-[Tracker initialisation](#tracker-initialisation) | [Screen views](#screen-views) | [Custom events](#custom-events) | XXXXX
+[Tracker initialisation](#tracker-initialisation) | [Screen views](#screen-views) | [Custom events](#custom-events) | [Exceptions](#exceptions-and-errors) | [Social integration](#social-integration) | XXX
 
 This guide provide useful information for developers looking at migrating their iOS apps from Google Analytics (GA) to Piwik. 
 
