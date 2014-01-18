@@ -19,7 +19,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | Campaigns | planned  | X |
 | User timings | planned | X |
 
-### Tracker configuration
+### Tracker configuration {#tracker-configuration}
 
 Locate the place where the tracker is initialised, most probably in the `AppDelegate`.
 
@@ -56,7 +56,7 @@ The main difference is that GA support multiple trackers within the same app whi
 
 Most developers would use only one tracker per app making these differences easy to mitigate.
 
-### Screen views
+### Screen views {#screen-views}
 
 Track screen views when the user view new content or screens in the app.
 
