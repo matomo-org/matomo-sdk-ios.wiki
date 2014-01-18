@@ -6,7 +6,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 ### Overview
 
-| Feature | Piwik SDK | GA |
+| Feature | Piwik SDK | GA SDK |
 | ------- | :---------: | :------: |
 | Tracker configuration | X | X |
 | Screen views | X | X |
