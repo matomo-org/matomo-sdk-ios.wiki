@@ -18,6 +18,7 @@ Locate the place where the tracker is initialised, most probably in the `AppDele
 
 // Initialise GA tracker
 id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y"];
+
 // Tracker specific configuration options
 [tracker set:kGAISampleRate value:@"80.0"];
 ```
@@ -36,7 +37,9 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 [PiwikTracker sharedInstance].sampleRate = 80.0;
 ```
 
-The main difference is that GA support multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Most developers would use only one tracker per app making this difference easy to mitigate.
+The main difference is that GA support multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Another difference is that GA apply some configuration options on the common GA instance while others on individual tracker (allowing some configuration options to vary per tracker).
+
+Most developers would use only one tracker per app making these differences easy to mitigate.
 
 ### Screen views
 
