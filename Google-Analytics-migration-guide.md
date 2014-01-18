@@ -22,6 +22,7 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 
 ```objective-c
 // Initialise Piwik tracker
+// The Piwik SDK will need to Piwik server URL to understand where to send analytics data
 [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID authenticationToken:PiwikAuthenticationToken];
 
 // Optional configuration options
@@ -30,7 +31,7 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 [PiwikTracker sharedInstance].debug = YES;
 ```
 
-The main difference is that GA supports the option of multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Most developers would use only one tracker per app making the above differences easy to mitigate.
+The main difference is that GA support multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Most developers would use only one tracker per app making this difference easy to mitigate.
 
 ### Sending events
 
