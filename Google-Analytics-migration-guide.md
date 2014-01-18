@@ -18,7 +18,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | Campaigns | planned  | X |
 | User timings | planned | X |
 
-###Tracker configuration
+### Tracker configuration
 
 Locate the place where the tracker is initialised, most probably in the `AppDelegate` of your app.
 
@@ -140,3 +140,28 @@ NSString *targetUrl = @"https://developers.google.com/analytics";
 NSString *targetUrl = @"https://developers.google.com/analytics";
 [[PiwikTracker sharedInstance] sendSocialInteraction:@"Tweet" target: targetUrl forNetwork:@"Twitter"];
 ```
+
+### Sessions
+
+A session represents a single period of user interaction with your app.
+
+**Google Analytics**
+
+```objective-c
+id tracker = [[GAI sharedInstance] defaultTracker];
+
+// Start a new session. The next hit from this tracker will be the first in a new session.
+[tracker set:kGAISessionControl value:@"start"];
+
+// End a session. The next hit from this tracker will be the last in the current session.
+[tracker set:kGAISessionControl value:@"end"];
+```
+
+**Piwik**
+
+```objective-c
+// Start a new session when the next event is sent
+[PiwikTracker sharedInstance].sessionStart = YES;
+```
+
+You can create a new session manually from within the app or let the SDK handle the session creation based on the duration your app is kept in the background.
