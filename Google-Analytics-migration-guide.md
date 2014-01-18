@@ -9,23 +9,26 @@ Locate the place where the tracker is initialise, more probably in the `AppDeleg
 **Google Analytics**
 
 ```objective-c
-// Configuration options
+// Optional configuration options
 [GAI sharedInstance].dispatchInterval = 20;
 [GAI sharedInstance].optOut = YES;
 [GAI sharedInstance].optOut = dryRun;
 
-// Initialize tracker
+// Initialise tracker
 id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y"];
 ```
 
 **Piwik**
 
 ```objective-c
+// Initialise tracker
 [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID authenticationToken:PiwikAuthenticationToken];
 
+// Optional configuration options
 [PiwikTracker sharedInstance].dispatchInterval = 20;
 [PiwikTracker sharedInstance].optOut = YES;
 [PiwikTracker sharedInstance].debug = YES;
+[PiwikTracker sharedInstance].sampleRate = 80;
 ```
 
 ### Sending events
