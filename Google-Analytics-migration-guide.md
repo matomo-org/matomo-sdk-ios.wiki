@@ -1,4 +1,4 @@
-[Initialisation](#tracker-initialisation) | Blabla
+[Tracker initialisation](#tracker-initialisation) | Blabla
 
 This guide provide useful information for developers looking at migrating their iOS apps from Google Analytics (GA) to Piwik. 
 
