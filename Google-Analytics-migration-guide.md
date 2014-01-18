@@ -4,7 +4,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 ### Tracker initialisation
 
-Locate the place where the tracker is initialise, most probably in the `AppDelegate` of your app.
+Locate the place where the tracker is initialised, most probably in the `AppDelegate` of your app.
 
 **Google Analytics**
 
