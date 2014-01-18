@@ -18,7 +18,7 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 
 **Piwik**
 
-```objective-x
+```objective-c
 [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID authenticationToken:PiwikAuthenticationToken];
 
 [PiwikTracker sharedInstance].dispatchInterval = 20;
