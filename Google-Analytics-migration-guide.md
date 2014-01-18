@@ -7,14 +7,14 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | Feature | Piwik SDK | GA SDK |
 | ------- | :---------: | :------: |
 | [Tracker configuration](Google-Analytics-migration-guide#tracker-configuration) | X | X |
-| [Screen views](#screen-views) | X | X |
-| [Custom events](#custom-events) | X | X |
-| [Exceptions and errors](#exceptions-and-errors) | X | X |
-| [Social interaction](#social-interaction) | X | X |
-| [Sessions](#sessions) | X | X |
+| [Screen views](Google-Analytics-migration-guide#screen-views) | X | X |
+| [Custom events](Google-Analytics-migration-guide#custom-events) | X | X |
+| [Exceptions and errors](Google-Analytics-migration-guide#exceptions-and-errors) | X | X |
+| [Social interaction](Google-Analytics-migration-guide#social-interaction) | X | X |
+| [Sessions](Google-Analytics-migration-guide#sessions) | X | X |
 | Searches | X |   |
 | Goal tracking | X |   |
-| [Custom dimensions & metrics](#custom-dimensions-&-metric) | partly | X |
+| [Custom dimensions & metrics](Google-Analytics-migration-guide#custom-dimensions-&-metric) | partly | X |
 | Ecommerce | planned | X |
 | Campaigns | planned  | X |
 | User timings | planned | X |
