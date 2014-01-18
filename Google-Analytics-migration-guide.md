@@ -21,7 +21,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 ### Tracker configuration
 
-Locate the place where the tracker is initialised, most probably in the `AppDelegate` of your app.
+Locate the place where the tracker is initialised, most probably in the `AppDelegate`.
 
 **Google Analytics**
 
@@ -52,7 +52,7 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 [PiwikTracker sharedInstance].sampleRate = 80.0;
 ```
 
-The main difference is that GA support multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Another difference is that GA apply some configuration options on the common GA instance while others are set on an individual tracker.
+The main difference is that GA support multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Another difference is that GA apply some configuration options on the common GA instance while others are set on individual trackers.
 
 Most developers would use only one tracker per app making these differences easy to mitigate.
 
@@ -78,9 +78,9 @@ id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
 
 Sending screen views (and events in general) is rather different in GA compared to the Piwik SDK. 
 
-Regardless of the type of event your like to send in GA, you have to create a NSDictionary containing keys and values describing the type of event and its properties and values. It can difficult to understand what key-values to set and there is no compile-time support checking that all mandatory parameters have been provided. Luckily GA provide a dictionary builder with a higher level of abstraction hiding most of the complexity for normal developers. GA also allow you to set key-values on the tracker that will live across multiple sent events.
+Regardless of the type of event your like to send in GA, you have to create a NSDictionary containing keys and values describing the type of event and its properties and values. It can sometimes be difficult to understand what key-values to set and there is no compile-time support checking that all mandatory parameters have been provided. Luckily GA provide a dictionary builder with a higher level of abstraction hiding most of the complexity for normal developers. GA also allow you to set key-values on the tracker that will live across multiple events.
 
-The Piwik SDK provide a much more straight forward way of sending screen views using a single method call taking all necessary parameters and no hidden state between sent events. One important difference is the recommendation to always report the full hierarchy of a reported screen view. In the example above the reported view screen is "Home screen -> About". This will greatly improve the organisation and viewing of the data in the Piwik web interface.
+The Piwik SDK provide a much more straight forward way of sending screen views using a single method call taking all necessary parameters and no hidden state between events. One important difference is the recommendation to always report the full hierarchy of a reported screen view. In the example above the reported view screen is "Home screen -> About". This will greatly improve the organisation and viewing of the data in the Piwik web interface.
 
 ### Custom events
 
@@ -100,7 +100,7 @@ id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
 [[PiwikTracker sharedInstance] sendEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png"];
 ```
 
-The difference is that Piwik does not accept providing a value with the event. In GA the value is an optional parameters and is often not used.
+The difference is that Piwik does not support providing a value with the event. In GA the value is an optional parameters and is often not used.
 
 ### Exceptions and errors
 
@@ -165,11 +165,11 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 [PiwikTracker sharedInstance].sessionStart = YES;
 ```
 
-You can create a new session manually from within the app or let the SDK handle the session creation based on the duration your app is kept in the background.
+You can create a new session manually from within the app or let the SDK handle session creation based on the duration your app is kept in the background.
 
 ### Custom dimensions & metrics
 
-Custom dimensions enable the association of metadata with event enabling advanced visualisation and reporting. Head over to [Piwik for a detailed explanation](http://piwik.org/docs/custom-variables/).
+Custom dimensions enable the association of metadata with events providing advanced visualisation and reporting. Head over to [Piwik for a detailed explanation](http://piwik.org/docs/custom-variables/).
 
 **Google Analytics**
 
@@ -189,10 +189,8 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 // TBD
 ```
 
-GA introduced custom dimensions and metrics as a replacement for the older custom variables feature. GA require that you create and configure your custom variable in the GA web interface before they can be used from your app. A total 20 dimensions and metrics and be defined in a free GA account. GA support tree different scopes - user, session and page.
+GA introduced custom dimensions and metrics as a replacement for the older custom variables feature. GA require that you create and configure your custom variable in the GA web interface before they can be used from your app. A total of 20 dimensions and metrics can be defined with a free GA account. GA support three different scopes - user, session and page.
 
-Piwik implement support for maximum five custom variables, they do not have to be defined in Piwik web interface before they can be used. Piwik support two different scopes - session and page.
+Piwik implement support for a maximum of five custom variables. They do not have to be defined in Piwik web interface before they can be used. Piwik support two different scopes - session and page.
 
-The Piwik SDK version 2.5.2 will automatically send two custom variables - the app name and version. There is right now no public methods in the SDK for setting your own customer variables, this will be added in a future release.
-
-
+The Piwik SDK version 2.5.2 will automatically send two custom variables with your events - the app name and version. There is right now no public methods in the SDK for setting your own customer variables, this will be added in a future release.
