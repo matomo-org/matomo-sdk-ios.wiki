@@ -13,8 +13,8 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | [Social interaction](#social-interaction) | X | X |
 | [Sessions](#sessions) | X | X |
 | Searches | X |   |
-| Custom dimensions & metrics | partly | X |
-| Ecommerce | partly | X |
+| [Custom dimensions & metrics](#custom-dimensions-&-metric) | partly | X |
+| [Ecommerce](#ecommerce) | partly | X |
 | Campaigns | planned  | X |
 | User timings | planned | X |
 
