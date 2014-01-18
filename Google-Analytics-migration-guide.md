@@ -11,13 +11,15 @@ Locate the place where the tracker is initialised, most probably in the `AppDele
 **Google Analytics**
 
 ```objective-c
-// Optional configuration options
+// Optional common configuration options
 [GAI sharedInstance].dispatchInterval = 20;
 [GAI sharedInstance].optOut = YES;
 [GAI sharedInstance].dryRun = YES;
 
 // Initialise GA tracker
 id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y"];
+// Tracker specific configuration options
+[tracker set:kGAISampleRate value:@"80.0"];
 ```
 
 **Piwik**
@@ -31,10 +33,31 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 [PiwikTracker sharedInstance].dispatchInterval = 20;
 [PiwikTracker sharedInstance].optOut = YES;
 [PiwikTracker sharedInstance].debug = YES;
+[PiwikTracker sharedInstance].sampleRate = 80.0;
 ```
 
 The main difference is that GA support multiple trackers within the same app while the Piwik SDK support a singleton tracker for all events. Most developers would use only one tracker per app making this difference easy to mitigate.
 
-### Sending events
+### Screen views
 
-*TBD*
+**Google Analytics**
+
+**Piwik**
+
+### Custom events
+
+**Google Analytics**
+
+**Piwik**
+
+### Exceptions and errors
+
+**Google Analytics**
+
+**Piwik**
+
+### Social interaction
+
+**Google Analytics**
+
+**Piwik**
