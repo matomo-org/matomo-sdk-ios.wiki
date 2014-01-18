@@ -48,6 +48,7 @@ Track screen views when the user view new content or screens in the app.
 **Google Analytics**
 
 ```objective-c
+id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
 // This screen name value will remain set on the tracker and sent with hits until it is set to a new value or to nil.
 [tracker set:kGAIScreenName value:@"About"];
 // Send the screen view
@@ -68,9 +69,23 @@ The Piwik SDK provide a much more straight forward way of sending screen views u
 
 ### Custom events
 
+Events are a useful way to collect data about a user's interaction with interactive components of your app.
+
 **Google Analytics**
 
+```objective-c
+id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
+// Create a dictionary using the builder to describe the custom event
+[tracker send:[[GAIDictionaryBuilder createEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png"      value:nil] build]];    
+```
+
 **Piwik**
+
+```objective-c
+[[PiwikTracker sharedInstance] sendEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png"];
+```
+
+The difference is that Piwik does not accept providing a value with the event. In GA the value is an optional parameters is an often not used.
 
 ### Exceptions and errors
 
