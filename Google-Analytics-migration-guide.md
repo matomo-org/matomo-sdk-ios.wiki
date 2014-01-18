@@ -14,14 +14,14 @@ Locate the place where the tracker is initialise, more probably in the `AppDeleg
 [GAI sharedInstance].optOut = YES;
 [GAI sharedInstance].optOut = dryRun;
 
-// Initialise tracker
+// Initialise GA tracker
 id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y"];
 ```
 
 **Piwik**
 
 ```objective-c
-// Initialise tracker
+// Initialise Piwik tracker
 [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID authenticationToken:PiwikAuthenticationToken];
 
 // Optional configuration options
