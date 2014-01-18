@@ -2,7 +2,9 @@ This guide provide useful information for developers looking at migrating their 
 
 The Piwik and GA SDK support the same features and use the same terminology in many areas, but there are also some unique differences. The sections below will show you how to match each GA feature to the appropriate Piwik feature and method call.
 
-### Tracker configuration
+### Tracker initialisation
+
+Locate the place where the tracker is initialise, more probably in the `AppDelegate` of your app.
 
 **Google Analytics**
 
