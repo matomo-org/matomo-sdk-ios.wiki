@@ -7,7 +7,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 ### Overview
 
 | Feature | Piwik SDK | GA |
-| ------- | --------- | ------ |
+| ------- | :---------: | :------: |
 | Tracker configuration | X | X |
 | Screen views | X | X |
 | Custom events | X | X |
@@ -15,11 +15,11 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | Social interaction | X | X |
 | Sessions | X | X |
 | Searches | X |   |
-| Custom dimensions & metrics | partly |
+| Custom dimensions & metrics | partly | X |
 | Ecommerce | partly | X |
-| Campaigns | *planned*  | X |
-| User timings | *planned* | X |
-| User timings | *planned* | X |
+| Campaigns | planned  | X |
+| User timings | planned | X |
+| User timings | planned | X |
 
 ### Tracker initialisation
 
