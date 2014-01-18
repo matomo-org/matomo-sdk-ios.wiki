@@ -1,5 +1,3 @@
-[Overview](#overview) | [Tracker initialisation](#tracker-initialisation) | [Screen views](#screen-views) | [Custom events](#custom-events) | [Exceptions](#exceptions-and-errors) | [Social integration](#social-integration) | XXX
-
 This guide provide useful information for developers looking at migrating their iOS apps from Google Analytics (GA) to Piwik. 
 
 The Piwik and GA SDK support the same features and use the same terminology in many areas, but there are also some unique differences. The sections below will show you how to match each GA feature to the appropriate Piwik feature and method call.
@@ -8,17 +6,16 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 | Feature | Piwik SDK | GA SDK |
 | ------- | :---------: | :------: |
-| Tracker configuration | X | X |
-| Screen views | X | X |
-| Custom events | X | X |
-| Exceptions and errors | X | X |
-| Social interaction | X | X |
-| Sessions | X | X |
+| [Tracker configuration](#tracker-configuration) | X | X |
+| [Screen views](#screen-views) | X | X |
+| [Custom events](#custom-events) | X | X |
+| [Exceptions and errors](#exceptions-and-errors) | X | X |
+| [Social interaction](#social-interaction) | X | X |
+| [Sessions](#sessions) | X | X |
 | Searches | X |   |
 | Custom dimensions & metrics | partly | X |
 | Ecommerce | partly | X |
 | Campaigns | planned  | X |
-| User timings | planned | X |
 | User timings | planned | X |
 
 ### Tracker initialisation
