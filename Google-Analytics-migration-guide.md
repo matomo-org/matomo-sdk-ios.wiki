@@ -165,3 +165,32 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 ```
 
 You can create a new session manually from within the app or let the SDK handle the session creation based on the duration your app is kept in the background.
+
+### Custom dimensions & metrics
+
+**Google Analytics**
+
+```objective-c
+```
+
+**Piwik**
+
+```objective-c
+```
+
+### Ecommerce
+
+**Google Analytics**
+
+```objective-c
+id tracker = [[GAI sharedInstance] defaultTracker];
+// Track a transaction
+[tracker send:[[GAIDictionaryBuilder createTransactionWithId:@"0_123456" affiliation:@"In-app Store" revenue:@2.16F tax:@0.17F shipping:@0 currencyCode:@"USD"] build]];
+// Track items associated with a transaction
+[tracker send:[[GAIDictionaryBuilder createItemWithTransactionId:@"0_123456" name:@"Space Expansion" sku:@"L_789"category:@"Game expansions" price:@1.9F quantity:@1 currencyCode:@"USD"] build]]; 
+```
+
+**Piwik**
+
+```objective-c
+```
