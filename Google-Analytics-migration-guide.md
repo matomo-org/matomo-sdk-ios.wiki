@@ -57,8 +57,16 @@ Track screen views when the user view new content or screens in the app.
 **Piwik**
 
 ```objective-c
-[[PiwikTracker sharedInstance] sendViews:@"Home screen", @"About", self.title];
+[[PiwikTracker sharedInstance] sendViews:@"Home screen", @"About", nil];
 ```
+
+Sending screen views (and events in general) is rather different in GA compared to the Piwik SDK. 
+
+Regardless of the type of event to send, in GA you have to create NSDictionary containing keys and values describing the type of event to send and its properties and values. It can sometimes be difficult to understand what kay-values set and there is no compile-time support checking that all mandatory parameters have been provided. Luckily GA provide a dictionary builder with a higher level of abstraction, hiding most of the complexity for normal developers.
+
+GA also allow you to set key-values on the tracker that will live across multiple sent events.
+
+The Piwik SDK provide a much more straight forward way of sending screen views using a single method call taking all necessary parameters, no hidden state between events. One important difference is the recommendation to report the full hierarchy of a reported screen view. In the e example above the view screen in "Home screen -> About". This will greatly improve the organisation and viewing of the data in the Piwik web interface.
 
 ### Custom events
 
