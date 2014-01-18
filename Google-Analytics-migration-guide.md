@@ -4,20 +4,26 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 ### Tracker configuration
 
-Google Analytics
+**Google Analytics**
 
 ```objective-c
 // Configuration options
 [GAI sharedInstance].dispatchInterval = 20;
+[GAI sharedInstance].optOut = YES;
+[GAI sharedInstance].optOut = dryRun;
 
 // Initialize tracker
 id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y"];
 ```
 
-Piwik
+**Piwik**
 
 ```objective-x
+[PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID authenticationToken:PiwikAuthenticationToken];
 
+[PiwikTracker sharedInstance].dispatchInterval = 20;
+[PiwikTracker sharedInstance].optOut = YES;
+[PiwikTracker sharedInstance].debug = YES;
 ```
 
 ### Sending events
