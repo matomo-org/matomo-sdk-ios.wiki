@@ -76,7 +76,7 @@ Events are a useful way to collect data about a user's interaction with interact
 ```objective-c
 id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
 // Create a dictionary using the builder to describe the custom event
-[tracker send:[[GAIDictionaryBuilder createEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png"      value:nil] build]];    
+[tracker send:[[GAIDictionaryBuilder createEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png" value:nil] build]];    
 ```
 
 **Piwik**
@@ -85,16 +85,44 @@ id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
 [[PiwikTracker sharedInstance] sendEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png"];
 ```
 
-The difference is that Piwik does not accept providing a value with the event. In GA the value is an optional parameters is an often not used.
+The difference is that Piwik does not accept providing a value with the event. In GA the value is an optional parameters and is often not used.
 
 ### Exceptions and errors
 
+Crash and exception measurement allows you to measure the number and type of crashes and exceptions that occur in your app
+
 **Google Analytics**
 
+```objective-c
+id tracker = [[GAI sharedInstance] defaultTracker];
+// Create a dictionary using the builder to describe the exception
+[tracker send:[GAIDictionaryBuilder createExceptionWithDescription:@"Connection timout %d: %@", connectionError, errorDescription withFatal:NO] build];
+```
+
 **Piwik**
+
+```objective-c
+[[PiwikTracker sharedInstance] sendExceptionWithDescription:@"Ops, got and error" isFatal:NO];
+```
+
+GA support optional tracking of uncaught exceptions by installing a custom exception handler for your app. This is not yet supported by the Piwik SDK.
 
 ### Social interaction
 
+Social interaction measurement allows you to measure a user's interactions with various social networks.
+
 **Google Analytics**
 
+```objective-c
+id tracker = [[GAI sharedInstance] defaultTracker];
+// Create a dictionary using the builder to describe the social interaction
+NSString *targetUrl = @"https://developers.google.com/analytics";
+[tracker send:[GAIDictionaryBuilder createSocialWithNetwork:@"Twitter" action:@"Tweet" target:targetUrl] build];  
+```
+
 **Piwik**
+
+```objective-c
+NSString *targetUrl = @"https://developers.google.com/analytics";
+[[PiwikTracker sharedInstance] sendSocialInteraction:@"Tweet" target: targetUrl forNetwork:@"Twitter"];
+```
