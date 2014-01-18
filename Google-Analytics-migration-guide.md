@@ -178,7 +178,6 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 // Set the custom dimension value on the tracker using its index.
 [tracker set:[GAIFields customDimensionForIndex:1] value:@"Premium user"]
 [tracker set:kGAIScreenName value:@"Home screen"];
-
 // Send the custom dimension value with a screen view.
 // Note that the value only needs to be sent once, so it is set on the Map, not the tracker.
 [tracker send:[[[GAIDictionaryBuilder createAppView] set:@"premium" forKey:[GAIFields customDimensionForIndex:1]] build]];
@@ -189,3 +188,11 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 ```objective-c
 // TBD
 ```
+
+GA introduced custom dimensions and metrics as a replacement for the older custom variables feature. GA require that you create and configure your custom variable in the GA web interface before they can be used from your app. A total 20 dimensions and metrics and be defined in a free GA account. 
+
+Piwik implement support for maximum 5 custom variables, they do not have to be defined in Piwik web interface before they can be used.
+
+The Piwik SDK version 2.5.2 will automatically send 2 custom variables - the app name and version. There is right now no public methods in the SDK for setting your own customer variables, this will be added in a future release.
+
+
