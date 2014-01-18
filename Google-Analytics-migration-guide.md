@@ -6,7 +6,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 
 | Feature | Piwik SDK | GA SDK |
 | ------- | :---------: | :------: |
-| [Tracker configuration](#tracker-configuration) | X | X |
+| [Tracker configuration](#tracker-initialisation) | X | X |
 | [Screen views](#screen-views) | X | X |
 | [Custom events](#custom-events) | X | X |
 | [Exceptions and errors](#exceptions-and-errors) | X | X |
