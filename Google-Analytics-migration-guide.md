@@ -14,7 +14,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | [Sessions](Google-Analytics-migration-guide#sessions) | X | X |
 | Searches | X |   |
 | Goal tracking | X |   |
-| [Custom dimensions & metrics](Google-Analytics-migration-guide#custom-dimensions-&-metric) | partly | X |
+| [Custom dimensions & metrics](Google-Analytics-migration-guide#custom-dimensions-and-metric) | partly | X |
 | Ecommerce | planned | X |
 | Campaigns | planned  | X |
 | User timings | planned | X |
@@ -167,7 +167,7 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 
 You can create a new session manually from within the app or let the SDK handle session creation based on the duration your app is kept in the background.
 
-### Custom dimensions & metrics
+### Custom dimensions and metrics
 
 Custom dimensions enable the association of metadata with events providing advanced visualisation and reporting. Head over to [Piwik for a detailed explanation](http://piwik.org/docs/custom-variables/).
 
