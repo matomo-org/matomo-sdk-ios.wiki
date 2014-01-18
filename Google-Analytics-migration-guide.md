@@ -169,7 +169,7 @@ You can create a new session manually from within the app or let the SDK handle 
 
 ### Custom dimensions & metrics
 
-Custom dimensions enable the association of metadata with sent event enabling advanced visualisation and reporting. Head over to [Piwik for a detailed explanation](http://piwik.org/docs/custom-variables/).
+Custom dimensions enable the association of metadata with event enabling advanced visualisation and reporting. Head over to [Piwik for a detailed explanation](http://piwik.org/docs/custom-variables/).
 
 **Google Analytics**
 
@@ -189,10 +189,10 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 // TBD
 ```
 
-GA introduced custom dimensions and metrics as a replacement for the older custom variables feature. GA require that you create and configure your custom variable in the GA web interface before they can be used from your app. A total 20 dimensions and metrics and be defined in a free GA account. 
+GA introduced custom dimensions and metrics as a replacement for the older custom variables feature. GA require that you create and configure your custom variable in the GA web interface before they can be used from your app. A total 20 dimensions and metrics and be defined in a free GA account. GA support tree different scopes - user, session and page.
 
-Piwik implement support for maximum 5 custom variables, they do not have to be defined in Piwik web interface before they can be used.
+Piwik implement support for maximum five custom variables, they do not have to be defined in Piwik web interface before they can be used. Piwik support two different scopes - session and page.
 
-The Piwik SDK version 2.5.2 will automatically send 2 custom variables - the app name and version. There is right now no public methods in the SDK for setting your own customer variables, this will be added in a future release.
+The Piwik SDK version 2.5.2 will automatically send two custom variables - the app name and version. There is right now no public methods in the SDK for setting your own customer variables, this will be added in a future release.
 
 
