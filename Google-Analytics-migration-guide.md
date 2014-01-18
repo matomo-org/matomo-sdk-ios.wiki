@@ -43,9 +43,22 @@ Most developers would use only one tracker per app making these differences easy
 
 ### Screen views
 
+Track screen views when the user view new content or screens in the app.
+
 **Google Analytics**
 
+```objective-c
+// This screen name value will remain set on the tracker and sent with hits until it is set to a new value or to nil.
+[tracker set:kGAIScreenName value:@"About"];
+// Send the screen view
+[tracker send:[[GAIDictionaryBuilder createAppView] build]];
+```
+
 **Piwik**
+
+```objective-c
+[[PiwikTracker sharedInstance] sendViews:@"Home screen", @"About", self.title];
+```
 
 ### Custom events
 
