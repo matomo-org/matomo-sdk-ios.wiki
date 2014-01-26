@@ -18,6 +18,7 @@ This section lists the necessary test cases to run to cover all functionality.
 * Set sample rate to 50%
 * Session timeout to 10 seconds
 * Set Dispatch timer to 10 seconds
+* Set number of events per batch request to 2
 
 **Dispatch**
 
