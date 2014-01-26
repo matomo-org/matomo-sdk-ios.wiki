@@ -17,13 +17,13 @@ This section lists the necessary test cases to run to cover all functionality.
 * Enable optout
 * Set sample rate to 50%
 * Session timeout to 10 seconds
+* Set Dispatch timer to 10 seconds
 
 **Dispatch**
 
 * Track one event before dispatch
 * Track two or more events before dispatch
 * Track more events then dispatched in one single request (default 20)
-
 * Dispatch on timer
 * Dispatch after each event
 * Dispatch manually
