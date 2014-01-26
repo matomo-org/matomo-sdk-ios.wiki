@@ -2,7 +2,7 @@ This section lists the necessary test cases to run to cover all functionality.
 
 **Events**
 
-Send screen view with hierarchal screens names
+* Send screen view with hierarchal screens names
 Send custom event
 Send exception
 Send social interaction
