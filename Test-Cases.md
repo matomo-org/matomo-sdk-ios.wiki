@@ -1,6 +1,6 @@
 This section lists the necessary test cases to run to cover all functionality. 
 
-*Events*
+**Events**
 
 Send screen view with hierarchal screens names
 Send custom event
@@ -11,14 +11,14 @@ Send search
 Send transaction
 Send campaign
 
-*Configuration*
+**Configuration**
 
 Disable prefixing
 Enable optout
 Set sample rate to 50%
 Session timeout to 10 seconds
 
-*Dispatch*
+**Dispatch**
 
 Track one event before dispatch
 Track two or more events before dispatch
@@ -28,13 +28,13 @@ Dispatch on timer
 Dispatch after each event
 Dispatch manually
 
-*Session and visits*
+**Session and visits**
 
 New visit (restart the app)
 New visitor (clean simulator and rester the app)
 New session
 
-*Location information*
+**Location information**
 
 Enable location information
 
