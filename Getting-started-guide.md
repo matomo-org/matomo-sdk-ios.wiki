@@ -88,7 +88,7 @@ To start tracking screen views add the following code to your controllers.
 - (void)viewDidAppear:(BOOL)animated {
   // Track screen views in your view controllers
   // Recommendation: track the full hierarchy of the screen, e.g. screen/view1/view2/currentView
-  [[PiwikTracker sharedInstance] sendViews:@"view1", @"view2", self.title];
+  [[PiwikTracker sharedInstance] sendViews:@"view1", @"view2", self.title, nil];
 }
 ```
 
