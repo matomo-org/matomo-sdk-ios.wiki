@@ -65,7 +65,7 @@ static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111c
 
 *Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.*
 
-*Note!* The parameter encoding changed between Piwik server 1.X and 2.X. If you are running Piwik server 2.X make sure you are using minimum SDK version 2.5.2. More information can be found (here)[https://github.com/piwik/piwik-sdk-ios#bulk-dispatching].
+**Note!** The parameter encoding changed between Piwik server 1.X and 2.X. If you are running Piwik server 2.X make sure you are using minimum SDK version 2.5.2. More information can be found [here](https://github.com/piwik/piwik-sdk-ios#bulk-dispatching).
 
 The SDK provide additional configuration options for the tracker. The default values should be the best option for most developers. Please check the [API documentation at Github](http://piwik.github.io/piwik-sdk-ios/docs/html/index.html) for more details on how to fine-tune the tracker.
 
