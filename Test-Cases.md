@@ -30,6 +30,8 @@ This section lists the necessary test cases to run to cover all functionality.
 * Dispatch on timer
 * Dispatch after each event
 * Dispatch manually
+* Test NSURLSession dispatcher
+* Test AFNetworking2 dispatcher
 
 **Session and visits**
 
