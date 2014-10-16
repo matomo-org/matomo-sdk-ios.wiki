@@ -2,23 +2,25 @@ This section lists the necessary test cases to run to cover all functionality.
 
 **Events**
 
-* Send screen view with hierarchal screens names
-* Send custom event
-* Send exception
-* Send social interaction
-* Send goal
-* Send search
-* Send transaction
-* Send campaign
+* Screen view with hierarchal screens names
+* Custom event
+* Exception
+* Social interaction
+* Goal
+* Search
+* Transaction
+* Campaign
 
 **Configuration**
 
+* Debug mode
 * Disable prefixing
 * Enable optout
 * Set sample rate to 50%
 * Session timeout to 10 seconds
 * Set Dispatch timer to 10 seconds
 * Set number of events per batch request to 2
+* Custom variables
 
 **Dispatch**
 
