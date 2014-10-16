@@ -41,5 +41,5 @@ This section lists the necessary test cases to run to cover all functionality.
 
 **Location information**
 
+* Reset simulator, change country/language setting in the app, run the app
 * Enable location information
-
