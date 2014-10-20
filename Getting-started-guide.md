@@ -11,7 +11,7 @@ This guide will take you through the steps to setup the Piwik server locally on 
 ### Install the Piwik server
 
 Make sure your computer meet the minimum [installation requirements over at Piwik](http://piwik.org/docs/requirements). You need a web server, MySQL and PHP.    
-This excellent [tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-9-mavericks/) will go through all the necessary steps to get you up and running on OSX Maverick.
+This excellent [tutorial by Neil Gee](http://coolestguidesontheplanet.com/get-apache-mysql-php-phpmyadmin-working-osx-10-10-yosemite/) will go through all the necessary steps to get you up and running on OSX Yosemite.
 
 Download and install the Piwik server by following these simple [installation instructions over at Piwik](http://piwik.org/docs/installation).     
 Make sure you remember or jolt down the Piwik username and password as you will need it later to access the Piwik web interface.
@@ -22,9 +22,7 @@ Create a website in the Piwik server that will be used for tracking all your app
 
 Record the site id generated when you created the website. The id will be in the first column (ID) of the website details.
 
-Record the [user authentication token](http://piwik.org/faq/general/#faq_114), it will be needed to grant access to some of the tracking features like dispatching events in bulk mode. The authentication token can be found in the "API" tab. Please note that changing your Piwik password will also generate a new authentication token (be careful about this).
-
-Your Piwik server is now installed and ready to start recording analytics. You also should have the site id and authentication token needed to configure the iOS SDK.
+Your Piwik server is now installed and ready to start recording analytics. You also should have the site id needed to configure the iOS SDK.
 
 ### Add the SDK to your app
 
@@ -44,7 +42,7 @@ If you are currently not using CocoaPods in your project, well it is probably ab
 
 Everything is now ready to start writing some code:
 * The Piwik server is installed
-* You have created a website for tracking your app activities and have the site id and authentication token
+* You have created a website for tracking your app activities and have the site id
 * The Piwik tracker SDK has been added to your project
 
 ### Configure the Piwik SDK
@@ -54,22 +52,17 @@ Before you can start sending events to the Piwik server you must initialise and 
 ```objective-c
 static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
 static NSString * const PiwikSiteID = @"1";
-static NSString * const PiwikAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {  
-
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID: PiwikSiteID authenticationToken: PiwikAuthenticationToken];  
-
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID];
 }
 ```
 
-*Make sure you set the Piwik server url, site id and authentication token to the values provided during the installation steps above.*
-
-**Note!** The parameter encoding changed between Piwik server 1.X and 2.X. If you are running Piwik server 2.X make sure you are using minimum SDK version 2.5.2. More information can be found [here](https://github.com/piwik/piwik-sdk-ios#bulk-dispatching).
+*Make sure you set the Piwik server url and site id to the values provided during the installation steps above.*
 
 The SDK provide additional configuration options for the tracker. The default values should be the best option for most developers. Please check the [API documentation at Github](http://piwik.github.io/piwik-sdk-ios/docs/html/index.html) for more details on how to fine-tune the tracker.
 
-The tracker is now running in your app and knows where to send your analytics, time to finally add events.
+The tracker is now running in your app and knows where to send your analytics, time to finally start sending events.
 
 ### Start tracking screen views
 
@@ -81,8 +74,9 @@ Piwik and the SDK support several different types of events:
 | Events| Custom events are used to collect users interaction with components and features in the app. For example users signing up for news letters or watching a move |
 | Social interaction | Use social interactions to measure users interaction with various social networks - likes, shares and comments |
 | Site search | Measure the most used keywords to search content in your app |
-| Goal conversion | Measure progress towards a set goal by assigning a monetary value to user actions, e.g. signing up for news letters, performing a purchase etc |
 | Errors and exceptions | Track your apps performance by measuring errors and exceptions in your app |
+| Goal conversion | Measure progress towards a set goal by assigning a monetary value to user actions, e.g. signing up for news letters, performing a purchase etc |
+| Ecommerce | Measure in-app purchases |
 
 To start tracking screen views add the following code to your controllers. 
 
@@ -109,18 +103,16 @@ This can be achieved in many different ways depending on how your project is set
 ```objective-c
 static NSString * const PiwikTestServerURL = @"http://localhost/~mattias/piwik/";
 static NSString * const PiwikTestSiteID = @"1";
-static NSString * const PiwikTestAuthenticationToken = @"5d8e854ebf1cc7959bb3b6d111cc5dd6";
 
 static NSString * const PiwikProductionServerURL = @"http://someserver.com/piwik/";
 static NSString * const PiwikProductionSiteID = @"23";
-static NSString * const PiwikProductionAuthenticationToken = @"1a3e854ebf1cc7f59bb3b6d123cc7aa5";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
 #ifdef DEBUG  
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikTestServerURL] siteID:PiwikTestSiteID authenticationToken:PiwikTestAuthenticationToken];  
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID];
 #else
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikProductionServerURL] siteID:PiwikProductionSiteID authenticationToken:PiwikProductionAuthenticationToken];
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID];
 #endif
 
   return YES
