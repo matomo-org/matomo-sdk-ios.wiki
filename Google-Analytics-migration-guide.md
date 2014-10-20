@@ -14,9 +14,9 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | [Sessions](Google-Analytics-migration-guide#sessions) | X | X |
 | Searches | X |   |
 | Goal tracking | X |   |
-| [Custom dimensions & metrics](Google-Analytics-migration-guide#custom-dimensions-and-metrics) | partly | X |
-| Ecommerce | planned | X |
-| Campaigns | planned  | X |
+| [Custom dimensions & metrics](Google-Analytics-migration-guide#custom-dimensions-and-metrics) | X | X |
+| Ecommerce | X | X |
+| Campaigns | Experimental  | X |
 | User timings | planned | X |
 
 ### Tracker configuration
@@ -43,7 +43,8 @@ id<GAITracker> tracker = [[GAI sharedInstance] trackerWithTrackingId:@"UA-XXXX-Y
 ```objective-c
 // Initialise Piwik tracker
 // The Piwik SDK will need to Piwik server URL to understand where to send analytics data
-[PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID authenticationToken:PiwikAuthenticationToken];
+[PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID];
+
 
 // Optional configuration options
 [PiwikTracker sharedInstance].dispatchInterval = 20;
@@ -97,10 +98,8 @@ id<GAITracker> tracker = [[GAI sharedInstance] defaultTracker];
 **Piwik**
 
 ```objective-c
-[[PiwikTracker sharedInstance] sendEventWithCategory:@"Picture" action:@"viewed" label:@"my_cat.png"];
+[[PiwikTracker sharedInstance] sendEventWithCategory:@"Documentary" action:@"Play" name:@"Thrive" value:@8.0];
 ```
-
-The difference is that Piwik does not support providing a value with the event. In GA the value is an optional parameters and is often not used.
 
 ### Exceptions and errors
 
@@ -186,11 +185,17 @@ id tracker = [[GAI sharedInstance] defaultTracker];
 **Piwik**
 
 ```objective-c
-// TBD
+[PiwikTracker sharedInstance] setCustomVariableForIndex:4 name:@"CustomName" value:@"Value" scope:VisitCustomVariableScope {
+
 ```
 
 GA introduced custom dimensions and metrics as a replacement for the older custom variables feature. GA require that you create and configure your custom variable in the GA web interface before they can be used from your app. A total of 20 dimensions and metrics can be defined with a free GA account. GA support three different scopes - user, session and page.
 
 Piwik implement support for a maximum of five custom variables. They do not have to be defined in Piwik web interface before they can be used. Piwik support two different scopes - session and page.
 
-The Piwik SDK version 2.5.2 will automatically send two custom variables with your events - the app name and version. There is right now no public methods in the SDK for setting your own customer variables, this will be added in a future release.
+The Piwik SDK version 2.5.2 will automatically send two custom variables with your events - the app name and version. 
+
+
+### Ecommerce
+
+TBD
