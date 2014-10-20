@@ -15,7 +15,7 @@ The Piwik and GA SDK support the same features and use the same terminology in m
 | Searches | X |   |
 | Goal tracking | X |   |
 | [Custom dimensions & metrics](Google-Analytics-migration-guide#custom-dimensions-and-metrics) | X | X |
-| Ecommerce | X | X |
+| [Ecommerce]Ecommerce | X | X |
 | Campaigns | Experimental  | X |
 | User timings | planned | X |
 
