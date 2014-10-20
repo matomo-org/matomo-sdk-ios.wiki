@@ -108,9 +108,9 @@ static NSString * const PiwikProductionSiteID = @"23";
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
 #ifdef DEBUG  
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID];
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString: PiwikTestServerURL] siteID: PiwikTestSiteID];
 #else
-  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString:PiwikServerURL] siteID:PiwikSiteID];
+  [PiwikTracker sharedInstanceWithBaseURL:[NSURL URLWithString: PiwikProductionServerURL] PiwikProductionSiteID];
 #endif
 
   return YES
