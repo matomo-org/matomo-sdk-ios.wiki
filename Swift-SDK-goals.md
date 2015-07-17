@@ -5,7 +5,7 @@
 * Thread safe
 * 100% unit test coverage
 * No mandatory dependencies to other frameworks
-* Promote customer variable functionality (extremely powerful, not user enough in analytics)
+* Promote use of custom variables (extremely powerful, not used enough in analytics)
 
 ## Design
 
