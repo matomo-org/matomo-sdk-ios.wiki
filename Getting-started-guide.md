@@ -52,7 +52,7 @@ static NSString * const PiwikServerURL = @"http://localhost/~mattias/piwik/";
 static NSString * const PiwikSiteID = @"1";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {  
-  [PiwikTracker sharedInstanceWithSiteID:PiwikSiteID baseURL:[NSURL URLWithString:PiwikServerURL]];
+  [PiwikTracker configureSharedInstanceWithSiteID:PiwikSiteID baseURL:[NSURL URLWithString:PiwikServerURL] userAgent:@"your-user-agent-name"];
 }
 ```
 
