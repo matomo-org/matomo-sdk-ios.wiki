@@ -12,3 +12,24 @@ let device = Device.makeCurrentDevice()
 MatomoTracker.shared.set(value: device.humanReadablePlatformName ?? device.platform, forIndex: 2)
 MatomoTracker.shared.set(value: application.bundleShortVersion ?? "unknown", forIndex: 3)
 ```
+
+## How to use the MatomoTracker from Objective-C
+
+Version 4 (and higher) of this SDK is written in Swift, but you can use it in your Objective-C project as well. If you don't want to update you can still use the unsupported older [version 3](https://github.com/matomo-org/matomo-sdk-ios/tree/version-3). The Swift SDK exposes Objective-C compatible API for most functionality so using it from Objective-C should be pretty straight forward in most cases.
+
+If the MatomoTracker is the first Swift library in your project there is a little configuration needed.
+
+* Add a random .swift file to your project. You can delete if from the project right away.
+* In you main target select the Swift version to 4.2
+* perform a `pod install`
+
+```objc
+MatomoTracker *matomoTracker = [[MatomoTracker alloc] initWithSiteId:@"5" baseURL:[NSURL URLWithString:@"http://your.server.org/path-to-matomo/piwik.php"] userAgent:nil];
+[matomoTracker trackWithView:@[@"example"] url:nil];
+[matomoTracker trackWithEventWithCategory:@"category" action:@"action" name:nil number:nil url:nil];
+[matomoTracker trackSearchWithQuery:@"custom search string" category:@"custom search category" resultCount:15 url:nil];
+[matomoTracker dispatch];
+matomoTracker.logger = [[DefaultLogger alloc] initWithMinLevel:LogLevelVerbose];
+[matomoTracker trackCampaignWithName:@"campaign_name" keyword:@"campaign_keyword"];
+matomoTracker.userId = @"Just a custom id";
+```
