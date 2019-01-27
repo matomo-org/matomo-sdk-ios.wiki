@@ -19,7 +19,7 @@ Version 4 (and higher) of this SDK is written in Swift, but you can use it in yo
 
 If the MatomoTracker is the first Swift library in your project there is a little configuration needed.
 
-* Add a random .swift file to your project. You can delete if from the project right away.
+* Add a random .swift file to your project.
 * In you main target select the Swift version to 4.2
 * perform a `pod install`
 
