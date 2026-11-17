@@ -4,13 +4,13 @@
 
 **Update: Starting in version 5.2 the Matomo iOS SDK updates the default User Agent, so that instead of just "Apple iPhone" it automatically sets the `device.humanReadablePlatformName` so there is no need to add a Custom Dimension in order to track the specific device.**
 
-Matomo automatically extracts some information from the User Agent. This is how it knows it was an "Apple iPhone". If you want to add more detail you can use the [Custom Dimension](https://github.com/matomo-org/matomo-sdk-ios#custom-dimension) feature. To do that, you have to [add these custom dimensions in the backend](https://matomo.org/docs/custom-dimensions/) and then set them in your application using the `set(value:forIndex)` function. The index references your configured custom dimension in the backend.
+Matomo automatically extracts some information from the User Agent. This is how it knows it was an "Apple iPhone". If you want to add more detail you can use the [Custom Dimension](https://github.com/matomo-org/matomo-sdk-ios#custom-dimension) feature. To do that, you have to [add these custom dimensions in the backend](https://matomo.org/docs/custom-dimensions/) and then set them in your application using the `set(dimension:)` function. The index references your configured custom dimension in the backend.
 
 ```Swift
 let application = Application.makeCurrentApplication()
 let device = Device.makeCurrentDevice()
-MatomoTracker.shared.set(value: device.humanReadablePlatformName ?? device.platform, forIndex: 2)
-MatomoTracker.shared.set(value: application.bundleShortVersion ?? "unknown", forIndex: 3)
+MatomoTracker.shared.set(dimension: CustomDimension(index: 2, value: device.humanReadablePlatformName ?? device.platform))
+MatomoTracker.shared.set(dimension: CustomDimension(index: 3, value: application.bundleShortVersion ?? "unknown"))
 ```
 
 ## How to use the MatomoTracker from Objective-C
@@ -24,12 +24,13 @@ If the MatomoTracker is the first Swift library in your project there is a littl
 * perform a `pod install`
 
 ```objc
-MatomoTracker *matomoTracker = [[MatomoTracker alloc] initWithSiteId:@"5" baseURL:[NSURL URLWithString:@"http://your.server.org/path-to-matomo/piwik.php"] userAgent:nil];
+MatomoTracker *matomoTracker = [[MatomoTracker alloc] initWithSiteID:@"5" baseURL:[NSURL URLWithString:@"http://your.server.org/path-to-matomo/piwik.php"] userAgent:nil];
 [matomoTracker trackWithView:@[@"example"] url:nil];
 [matomoTracker trackWithEventWithCategory:@"category" action:@"action" name:nil number:nil url:nil];
 [matomoTracker trackSearchWithQuery:@"custom search string" category:@"custom search category" resultCount:15 url:nil];
 [matomoTracker dispatch];
 matomoTracker.logger = [[DefaultLogger alloc] initWithMinLevel:LogLevelVerbose];
 [matomoTracker trackCampaignWithName:@"campaign_name" keyword:@"campaign_keyword"];
-matomoTracker.userId = @"Just a custom id";
+matomoTracker.userID = @"Just a custom id";
+[matomoTracker setDimension:@"1.0.0" forIndex:1];
 ```
